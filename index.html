@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Nhân Bản Giọng Nói AI — Người Nông Dân Số Hóa</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; margin: 0; padding: 14px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #fff; padding: 22px 18px; border-radius: 16px; text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2); margin-bottom: 16px;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 1.45rem; }
+    .header p { margin: 0; font-size: 0.92rem; color: #e2e8f0; }
+    .card {
+      background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #e2e8f0;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; color: #0f172a; }
+    .hint { font-size: 0.9rem; color: #475569; margin: 0 0 12px; line-height: 1.5; }
+    .btn {
+      border: none; border-radius: 10px; padding: 13px 18px; font-size: 1rem;
+      font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: all 0.15s;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-upload {
+      width: 100%; justify-content: center; background: #e0f2fe; color: #0369a1;
+      border: 2px dashed #38bdf8; font-size: 1.02rem;
+    }
+    .btn-upload:hover { background: #bae6fd; }
+    .guide-toggle {
+      background: #f8fafc; color: #0f766e; border: 1px solid #cbd5e1;
+      width: 100%; justify-content: center; margin-top: 10px; font-size: 0.92rem; padding: 10px 14px;
+    }
+    .guide-box {
+      display: none; margin-top: 12px; padding: 14px; background: #f0fdfa;
+      border: 1px solid #99f6e4; border-radius: 10px; font-size: 0.89rem; line-height: 1.55; color: #134e4a;
+    }
+    .guide-box ul { margin: 6px 0 8px; padding-left: 18px; }
+    .guide-box li { margin-bottom: 6px; }
+    .guide-box a { color: #0284c7; font-weight: 700; text-decoration: none; }
+    .btn-primary {
+      width: 100%; justify-content: center; background: linear-gradient(135deg, #0284c7, #0d9488);
+      color: #fff; font-size: 1.1rem; padding: 15px; margin-top: 6px;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+    .btn-unlock { width: 100%; justify-content: center; background: #d97706; color: #fff; font-size: 1.05rem; }
+    textarea, input[type="text"], input[type="tel"], input[type="email"] {
+      width: 100%; padding: 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 1rem; outline: none; margin-bottom: 10px;
+    }
+    textarea:focus, input:focus { border-color: #0284c7; }
+    .char-counter { text-align: right; font-size: 0.82rem; color: #64748b; margin-top: -6px; margin-bottom: 10px; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; margin-bottom: 12px; cursor: pointer; }
+    .checkbox-row input { width: 18px; height: 18px; margin: 0; }
+    .status-box {
+      padding: 12px 14px; border-radius: 10px; font-size: 0.93rem; margin-top: 12px;
+      background: #f8fafc; border-left: 4px solid #0284c7; line-height: 1.45;
+    }
+    .status-box.error { background: #fef2f2; border-left-color: #dc2626; color: #991b1b; }
+    .status-box.success { background: #f0fdf4; border-left-color: #16a34a; color: #166534; }
+    .lead-card { background: #fffbeb; border: 2px solid #f59e0b; display: none; }
+    .cta-card { background: #f0fdf4; border: 1.5px solid #22c55e; }
+    .cta-card a { color: #047857; font-weight: 700; text-decoration: none; }
+    .qr-toggle {
+      background: #dcfce7; color: #166534; border: 1px solid #86efac;
+      width: 100%; justify-content: center; margin-top: 8px;
+    }
+    .qr-box { display: none; text-align: center; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #86efac; }
+    .qr-box img { max-width: 230px; border-radius: 10px; border: 1px solid #cbd5e1; }
+    audio { width: 100%; margin-top: 10px; border-radius: 8px; }
+    .footer-note { text-align: center; font-size: 0.82rem; color: #64748b; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎙️ STUDIO NHÂN BẢN GIỌNG NÓI AI</h1>
+      <p>Công cụ tạo giọng đọc cá nhân hóa miễn phí dành tặng cộng đồng — Người Nông Dân Số Hóa</p>
+    </div>
+
+    <div class="card">
+      <h3>Bước 1: Tải lên file MP3 giọng nói gốc của bạn (5 – 15 giây)</h3>
+      <p class="hint">Chọn tệp ghi âm giọng thật của bạn (định dạng <b>.mp3, .wav, .m4a</b>) được thu ở nơi yên tĩnh, nói rõ ràng, tự nhiên để AI học chuẩn âm sắc nhất.</p>
+      
+      <label class="btn btn-upload">
+        📁 Bấm vào đây để chọn File MP3 giọng mẫu từ máy
+        <input id="fileInput" type="file" accept="audio/mp3,audio/mpeg,audio/wav,audio/x-m4a,audio/*" hidden />
+      </label>
+
+      <div id="refPreviewBox" style="display:none; margin-top:12px;">
+        <div style="font-size:0.88rem; color:#0369a1; font-weight:600;" id="refFileName">✅ Đã nhận tệp giọng mẫu</div>
+        <audio id="refAudioPlayer" controls></audio>
+      </div>
+
+      <button id="guideToggleBtn" class="btn guide-toggle" type="button">💡 Chưa có file MP3? Xem hướng dẫn cách thu âm miễn phí chuẩn nhất</button>
+      <div id="guideBox" class="guide-box">
+        <b>📌 2 Cách tạo file ghi âm MP3 miễn phí, lọc tạp âm tốt nhất:</b>
+        <ul>
+          <li><b>Cách 1 — Thu trực tiếp trên máy tính (Không cần cài phần mềm):</b><br>
+          Mở trang web miễn phí <a href="https://online-voice-recorder.com/" target="_blank">Online Voice Recorder ↗</a> (hoặc <a href="https://www.rev.com/apps-and-tools/online-voice-recorder" target="_blank">Rev Online Recorder ↗</a>) $\rightarrow$ Bấm nút đỏ để đọc một đoạn văn ngắn 10 giây $\rightarrow$ Bấm dừng, cắt bỏ khoảng lặng đầu/cuối và bấm <b>Save / Download</b> để lưu thành file <b>.mp3</b> về máy.</li>
+          <li><b>Cách 2 — Thu bằng điện thoại (Chất lượng sạch như phòng thu):</b><br>
+          Tải ứng dụng miễn phí <b>Dolby On</b> (có trên cả iPhone & Android — tự động lọc tiếng ồn quạt/xe cộ) hoặc <b>Easy Voice Recorder</b> $\rightarrow$ Thu âm 10 giây rồi chọn xuất/chia sẻ dạng file <b>MP3</b> và tải lên đây.</li>
+        </ul>
+        <div style="background:#fff; padding:8px 10px; border-radius:8px; border:1px dashed #5eead4;">
+          <b>🎯 Mẹo nhỏ để giọng AI giống thật 95%:</b> Hãy giữ tệp MP3 này làm <i>"Giọng gốc chuẩn"</i> dùng lâu dài. Khi thu, đặt micro cách miệng 15–20cm, đọc liền mạch không ngắt quãng quá lâu và không có nhạc nền.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Bước 2: Dán nội dung tiếng Việt muốn đọc</h3>
+      <textarea id="textInput" rows="5" placeholder="Dán đoạn văn bản của bạn vào đây... (Ví dụ: Xin chào các bạn, mình là Duy Anh. Chào mừng bạn đến với kênh chia sẻ ứng dụng AI thực chiến!)"></textarea>
+      <div class="char-counter" id="charCounter">0 / 1.000 ký tự</div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="useGemini" checked />
+        <span>✨ Tự động chuẩn hóa số, ngày tháng, từ viết tắt tiếng Anh bằng Gemini AI</span>
+      </label>
+      <button id="generateBtn" class="btn btn-primary" type="button">🚀 TẠO GIỌNG NÓI CỦA TÔI NGAY</button>
+      <div id="statusBox" class="status-box">💡 Bạn có <b>1 lượt trải nghiệm miễn phí trọn vẹn</b> (lên tới <b>1.000 ký tự</b> ~ 1 phút đọc) không cần đăng ký.</div>
+      <div id="resultBox" style="display:none; margin-top:12px;">
+        <div style="font-weight:700; color:#166534; margin-bottom:4px;">🎧 Kết quả giọng nói của bạn (Bấm dấu 3 chấm ở trình phát để tải file về):</div>
+        <audio id="outAudioPlayer" controls></audio>
+      </div>
+    </div>
+
+    <div id="leadCard" class="card lead-card">
+      <h3>🎁 Mở khóa sử dụng MIỄN PHÍ không giới hạn</h3>
+      <p class="hint">Điền thông tin bên dưới để kích hoạt ngay quyền tạo giọng đọc không giới hạn số lần (lên tới 2.500 ký tự/lần):</p>
+      <input type="text" id="leadName" placeholder="Họ và tên của bạn *" />
+      <input type="tel" id="leadPhone" placeholder="Số điện thoại / Zalo * (VD: 0909123456)" />
+      <input type="email" id="leadEmail" placeholder="Địa chỉ Gmail * (VD: tenban@gmail.com)" />
+      <button id="unlockBtn" class="btn btn-unlock" type="button">🔓 KÍCH HOẠT MIỄN PHÍ NGAY</button>
+      <p class="hint" style="margin-top:8px; margin-bottom:0;">🔒 Cam kết bảo mật: Thông tin của bạn chỉ dùng để gửi quà tặng kiến thức AI, tuyệt đối không spam.</p>
+    </div>
+
+    <div class="card cta-card">
+      <h3>🤝 Tham gia Cộng đồng & Đồng hành cùng Tác giả</h3>
+      <p class="hint" style="color:#1e293b; margin-bottom:8px;">
+        • <b>Nhóm Zalo học tập miễn phí:</b> Nhận bộ câu lệnh và công cụ AI mới nhất tại nhóm
+        <a href="https://zalo.me/g/rojaro048" target="_blank">KHÁM PHÁ VÀ ỨNG DỤNG AI KIẾM TIỀN ONLINE ↗</a>.
+      </p>
+      <p class="hint" style="color:#1e293b; margin-bottom:6px;">
+        • <b>Ủng hộ duy trì công cụ (Tùy tâm):</b> Nếu thấy hữu ích, bạn có thể mời tác giả một ly cà phê qua mã QR bên dưới nhé!
+      </p>
+      <button id="qrToggleBtn" class="btn qr-toggle" type="button">☕ Bấm vào đây để mở Mã QR mời tác giả ly cà phê</button>
+      <div id="qrBox" class="qr-box">
+        <img src="https://img.vietqr.io/image/BIDV-6612095684-compact2.png?addInfo=Moi%20ca%20phe%20Duy%20Anh&accountName=NGUYEN%20DUY%20ANH" alt="QR Mời cà phê" />
+        <p class="hint" style="margin-top:8px; margin-bottom:0;">Trân trọng cảm ơn tình cảm của bạn! ❤️</p>
+      </div>
+    </div>
+
+    <div class="footer-note">⚠️ Vui lòng chỉ sử dụng công cụ để nhân bản giọng nói của chính bạn hoặc người đã đồng ý cho phép.</div>
+  </div>
+
+  <script type="module">
+    import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
+
+    const SHEET_WEBHOOK = "";
+    const GEMINI_API_KEY = "";
+    const FREE_LIMIT = 1000;
+    const UNLOCKED_LIMIT = 2500;
+
+    let refAudioBlob = null;
+    let isUnlocked = localStorage.getItem("vc_unlocked") === "true";
+    let trialCount = parseInt(localStorage.getItem("vc_trials") || "0", 10);
+
+    const fileInput = document.getElementById("fileInput");
+    const refPreviewBox = document.getElementById("refPreviewBox");
+    const refFileName = document.getElementById("refFileName");
+    const refAudioPlayer = document.getElementById("refAudioPlayer");
+    const guideToggleBtn = document.getElementById("guideToggleBtn");
+    const guideBox = document.getElementById("guideBox");
+    const textInput = document.getElementById("textInput");
+    const charCounter = document.getElementById("charCounter");
+    const useGemini = document.getElementById("useGemini");
+    const generateBtn = document.getElementById("generateBtn");
+    const statusBox = document.getElementById("statusBox");
+    const resultBox = document.getElementById("resultBox");
+    const outAudioPlayer = document.getElementById("outAudioPlayer");
+    const leadCard = document.getElementById("leadCard");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const qrToggleBtn = document.getElementById("qrToggleBtn");
+    const qrBox = document.getElementById("qrBox");
+
+    function updateCounter() {
+      const limit = isUnlocked ? UNLOCKED_LIMIT : FREE_LIMIT;
+      charCounter.textContent = `${textInput.value.length.toLocaleString("vi-VN")} / ${limit.toLocaleString("vi-VN")} ký tự`;
+    }
+
+    textInput.addEventListener("input", updateCounter);
+
+    if (isUnlocked) {
+      statusBox.innerHTML = `🎉 <b>Tài khoản đã mở khóa!</b> Bạn có thể tạo giọng đọc lên tới ${UNLOCKED_LIMIT.toLocaleString("vi-VN")} ký tự/lần.`;
+      updateCounter();
+    }
+
+    function setStatus(msg, type = "") {
+      statusBox.className = "status-box " + type;
+      statusBox.innerHTML = msg;
+    }
+
+    guideToggleBtn.addEventListener("click", () => {
+      const isOpen = guideBox.style.display === "block";
+      guideBox.style.display = isOpen ? "none" : "block";
+      guideToggleBtn.textContent = isOpen
+        ? "💡 Chưa có file MP3? Xem hướng dẫn cách thu âm miễn phí chuẩn nhất"
+        : "🔼 Thu gọn hướng dẫn tạo file MP3";
+    });
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      refAudioBlob = file;
+      refAudioPlayer.src = URL.createObjectURL(file);
+      refFileName.textContent = `✅ Đã nhận file giọng mẫu: ${file.name}`;
+      refPreviewBox.style.display = "block";
+    });
+
+    async function normalizeVietnamese(text) {
+      if (!GEMINI_API_KEY || !GEMINI_API_KEY.startsWith("AIza")) return text;
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: "Chuyển đoạn văn bản tiếng Việt sau thành dạng chữ thuần túy để đọc (đổi số, ngày tháng, đơn vị đo lường, từ viết tắt tiếng Anh thành phiên âm chữ tiếng Việt tự nhiên). Chỉ trả về nội dung đã đổi, không giải thích:\n\n" + text
+              }]
+            }]
+          })
+        });
+        const data = await res.json();
+        return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || text;
+      } catch {
+        return text;
+      }
+    }
+
+    generateBtn.addEventListener("click", async () => {
+      const rawText = textInput.value.trim();
+      if (!refAudioBlob) {
+        setStatus("⚠️ Bạn chưa tải lên file MP3 giọng mẫu (5–15 giây) ở Bước 1!", "error");
+        return;
+      }
+      if (!rawText) {
+        setStatus("⚠️ Vui lòng nhập hoặc dán đoạn văn bản tiếng Việt cần đọc!", "error");
+        return;
+      }
+
+      if (!isUnlocked) {
+        if (trialCount >= 1) {
+          leadCard.style.display = "block";
+          leadCard.scrollIntoView({ behavior: "smooth" });
+          setStatus("🔒 <b>Bạn đã dùng hết 1 lượt trải nghiệm miễn phí.</b> Vui lòng điền thông tin bên dưới để mở khóa không giới hạn!", "error");
+          return;
+        }
+        if (rawText.length > FREE_LIMIT) {
+          leadCard.style.display = "block";
+          leadCard.scrollIntoView({ behavior: "smooth" });
+          setStatus(`🔒 <b>Bản dùng thử giới hạn tối đa ${FREE_LIMIT.toLocaleString("vi-VN")} ký tự</b> (bạn đang nhập ${rawText.length.toLocaleString("vi-VN")} ký tự). Hãy mở khóa miễn phí bên dưới!`, "error");
+          return;
+        }
+      } else if (rawText.length > UNLOCKED_LIMIT) {
+        setStatus(`⚠️ Vui lòng nhập tối đa ${UNLOCKED_LIMIT.toLocaleString("vi-VN")} ký tự mỗi lần tạo để đảm bảo tốc độ nhanh nhất.`, "error");
+        return;
+      }
+
+      generateBtn.disabled = true;
+      generateBtn.textContent = "⏳ Đang nhân bản giọng nói của bạn (15 - 40 giây)...";
+      setStatus("⏳ AI đang phân tích âm sắc file MP3 giọng mẫu và tạo lời thoại. Trong lúc chờ, bạn có thể tham gia nhóm Zalo bên dưới nhé!");
+
+      try {
+        const finalText = useGemini.checked ? await normalizeVietnamese(rawText) : rawText;
+        let audioUrl = null;
+
+        const client = await Client.connect("hynt/F5-TTS-Vietnamese-100h");
+        const apiInfo = await client.view_api();
+        const endpoints = Object.keys(apiInfo.named_endpoints || {});
+        const targetEndpoint = endpoints[0] || "/infer";
+
+        const result = await client.predict(targetEndpoint, [
+          refAudioBlob,
+          finalText,
+          1.0
+        ]);
+
+        audioUrl = result?.data?.[0]?.url || result?.data?.[0];
+        if (!audioUrl) throw new Error("Không nhận được dữ liệu âm thanh.");
+
+        outAudioPlayer.src = audioUrl;
+        resultBox.style.display = "block";
+        trialCount += 1;
+        localStorage.setItem("vc_trials", trialCount.toString());
+
+        if (!isUnlocked) {
+          leadCard.style.display = "block";
+          setStatus("✅ <b>Tạo giọng thành công!</b> Bạn vừa dùng lượt trải nghiệm đầu tiên. Điền thông tin bên dưới để mở khóa không giới hạn nhé!", "success");
+        } else {
+          setStatus("✅ <b>Đã tạo xong giọng đọc cá nhân hóa của bạn!</b> Nghe thử và tải về ngay bên dưới.", "success");
+        }
+      } catch (err) {
+        setStatus("⚠️ Máy chủ AI miễn phí đang bận xử lý lượt khác. Vui lòng bấm thử lại sau 15 giây! (" + err.message + ")", "error");
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = "🚀 TẠO GIỌNG NÓI CỦA TÔI NGAY";
+      }
+    });
+
+    unlockBtn.addEventListener("click", async () => {
+      const name = document.getElementById("leadName").value.trim();
+      const phone = document.getElementById("leadPhone").value.trim().replace(/\s+/g, "");
+      const email = document.getElementById("leadEmail").value.trim();
+
+      if (name.length < 2) { setStatus("⚠️ Vui lòng nhập Họ và tên của bạn.", "error"); return; }
+      if (!/^(0|\+84)[0-9]{8,10}$/.test(phone)) { setStatus("⚠️ Số điện thoại / Zalo chưa đúng định dạng.", "error"); return; }
+      if (!email.includes("@") || !email.includes(".")) { setStatus("⚠️ Vui lòng nhập địa chỉ Gmail hợp lệ.", "error"); return; }
+
+      unlockBtn.disabled = true;
+      unlockBtn.textContent = "⏳ Đang kích hoạt...";
+
+      if (SHEET_WEBHOOK && SHEET_WEBHOOK.startsWith("http")) {
+        try {
+          await fetch(SHEET_WEBHOOK, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, phone, email })
+          });
+        } catch {}
+      }
+
+      isUnlocked = true;
+      localStorage.setItem("vc_unlocked", "true");
+      leadCard.style.display = "none";
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = "🔓 KÍCH HOẠT MIỄN PHÍ NGAY";
+      updateCounter();
+      setStatus(`🎉 <b>Chúc mừng ${name}!</b> Bạn đã mở khóa thành công quyền sử dụng không giới hạn (tối đa ${UNLOCKED_LIMIT.toLocaleString("vi-VN")} ký tự/lần).`, "success");
+    });
+
+    qrToggleBtn.addEventListener("click", () => {
+      qrBox.style.display = qrBox.style.display === "block" ? "none" : "block";
+    });
+  </script>
+</body>
+</html>
